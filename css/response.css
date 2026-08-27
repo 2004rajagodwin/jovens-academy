@@ -189,7 +189,9 @@
   }
 
 
-
+.absol-top-right-button {
+  padding: 13px 24px;
+}
     .jovens-indu-section {
     padding: 0px 0px;
     margin-top: 60px;
@@ -204,7 +206,7 @@
   }
 
 .absol-top-right-button-div{
-  right: -7%;
+  right: 1%;
 }
   .jovens-main-title {
     font-size: 30px;

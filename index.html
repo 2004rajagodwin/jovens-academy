@@ -188,15 +188,12 @@
 
   </div>
 </section>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
 <script>
   $(document).ready(function () {
     var $slider = $(".jovence-banner-slider-section .jbs-owl-slider");
 
-    // autoplay is OFF here - slide change is driven by the video's "ended" event below,
-    // not by a fixed timer, so each slide stays until its video finishes playing fully.
     $slider.owlCarousel({
       items: 1,
       loop: true,
@@ -210,43 +207,49 @@
       touchDrag: true,
     });
 
-    // Play only the active slide's video; pause + reset every other slide's video
-    // NOTE: Owl Carousel adds the "active" class to the .owl-item WRAPPER,
-    // not to the .jbs-slide div itself - so we must check the closest .owl-item.
+    // Pause + reset EVERY video (including clones), play only the truly active one
     function updateSlideVideos(){
-      $slider.find(".jbs-slide").each(function(){
-        var $video = $(this).find("video")[0];
-        if(!$video) return;
-
-        var isActive = $(this).closest(".owl-item").hasClass("active");
+      $slider.find(".jbs-slide video").each(function(){
+        var $video = $(this);
+        var $item = $video.closest(".owl-item");
+        var isActive = $item.hasClass("active");
 
         if(isActive){
-          $video.currentTime = 0;
-          var playPromise = $video.play();
+          $video[0].currentTime = 0;
+          var playPromise = $video[0].play();
           if(playPromise !== undefined){
             playPromise.catch(function(){ /* autoplay blocked, ignore */ });
           }
         } else {
-          $video.pause();
+          $video[0].pause();
         }
       });
     }
 
-    // When the active slide's video finishes playing, go to the next slide
-    $slider.on("initialized.owl.carousel changed.owl.carousel", function(){
-      updateSlideVideos();
+    function bindEndedOnActiveVideo(){
+      // remove old handler from ALL videos so it never stacks / fires from stale slide
+      $slider.find("video").off("ended.jbsSlider");
 
       var $activeVideo = $slider.find(".owl-item.active .jbs-slide video").first();
       if($activeVideo.length){
-        // remove any previous ended-handler on ALL videos so it doesn't stack up / fire from a stale slide
-        $slider.find("video").off("ended.jbsSlider");
         $activeVideo.on("ended.jbsSlider", function(){
           $slider.trigger("next.owl.carousel", [600]);
         });
       }
+    }
+
+    // "translated" fires AFTER the slide transition fully finishes,
+    // so .active class is 100% correct by then (important with loop:true clones)
+    $slider.on("initialized.owl.carousel translated.owl.carousel", function(){
+      updateSlideVideos();
+      bindEndedOnActiveVideo();
     });
   });
 </script>
+
+
+
+
 
 
     <!-- trusted by section -->
