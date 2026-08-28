@@ -29,6 +29,9 @@ p,span,div,ul,li {
   font-family: 'Outfit', sans-serif !important;
 }
 
+section{
+  overflow: hidden;
+}
 html,
 body {
     margin: 0 !important;
@@ -138,20 +141,28 @@ body {
   align-items:center;
   justify-content:space-between;
   max-width:1280px;
-  margin:0 auto;
-  width:100%;
-  padding:50px 32px 0;
+  width:calc(100% - 64px);
+  margin:40px auto 0;
+  padding:14px 14px;
+  background:rgba(255,255,255,.16);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:60px;
+}
+
+.jovence-banner-slider-section .jbs-header .jbs-btn{
+  margin:0;
 }
 
 .jovence-banner-slider-section .jbs-logo{
   display:flex;
   align-items:center;
   gap:10px;
-  background:rgba(255,255,255,.14);
-  backdrop-filter:blur(6px);
-  border:1px solid rgba(255,255,255,.18);
-  padding:12px 26px;
-  border-radius:40px;
+  background:transparent;
+  backdrop-filter:none;
+  border:none;
+  padding:12px 20px;
+  border-radius:0;
 }
 
 .jovence-banner-slider-section .jbs-logo svg{width:22px;height:22px;flex-shrink:0;}
@@ -441,12 +452,14 @@ body {
 
 @media (max-width: 767px){
   .jovence-banner-slider-section .jbs-header{
-    padding:20px 14px 0;
+    width:calc(100% - 28px);
+    margin:16px auto 0;
+    padding:8px 8px;
     flex-wrap:nowrap;
     gap:8px;
   }
   .jovence-banner-slider-section .jbs-header .jbs-logo{
-    padding:8px 14px;
+    padding:8px 12px;
     flex-shrink:0;
   }
   .jovence-banner-slider-section .jbs-header .jbs-logo-mian{
@@ -484,7 +497,6 @@ body {
 }
  
 /* banner section */
-
 /* trusted by section */
 /*==============================
  Trusted Section
@@ -2430,6 +2442,10 @@ padding-top: 213px;
 =============================*/
 
 @media (max-width: 991px) {
+  .jovens-cta-section {
+    padding-top: 150px;
+  }
+
   .jovens-marquee-track {
     font-size: 80px;
   }
@@ -4057,9 +4073,10 @@ padding: 12px 19px;
     padding: 60px 0;
   }
 
-  
+  .one-price-section .container {
+    width: 90%;
+  }
 
-  .one-price-section-left,
   .one-price-section-right {
     height: 570px;
   }

@@ -58,6 +58,45 @@
 }
 
 
+
+
+
+
+
+@media (min-width: 1400px) and (max-width: 1499px) {
+.absol-top-right-button{
+      padding: 13px 33px !important;
+}
+}
+
+
+
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+   .absol-top-right-button{
+      padding: 13px 28px !important;
+} 
+
+.main-is-re-main-absoute-img-r{
+  width: 34%;
+}
+
+.joven-is-section-right  img{
+  width: 99%;
+}
+
+.main-is-re-main-absoute-img{
+  width: 34%;
+}
+
+.one-price-section-left{
+  height: 820px;
+}
+}
+
+
+
+
 @media screen and (max-width:1199px) and (min-width:992px){
 
 .jovence-banner-slider-section .banner-badge-layer-image-div{
@@ -218,10 +257,6 @@
     font-size: 14px;
   }
 
-  .jovens-indu-img {
-    height: 420px;
-  }
-
   .jovens-content h4 {
     font-size: 16px;
   }
@@ -230,7 +265,7 @@
     font-size: 14px;
   }
 
-    .jovens-indu-img {
+  .jovens-indu-img {
     height: 360px;
   }
 
